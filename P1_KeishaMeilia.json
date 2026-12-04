@@ -1,0 +1,101 @@
+{
+  "name": "P1_KeishaMeilia",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "gdgoc-P1",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.2,
+      "position": [
+        0,
+        0
+      ],
+      "id": "2ab09f25-3008-4b4c-90c7-29effb295c9d",
+      "name": "Webhook",
+      "webhookId": "9648bdae-b113-4a43-a6ef-f9b8a4b1f45d"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "ecfb731e-130b-453b-8f57-6725285e8b4f",
+              "name": "status",
+              "value": "success",
+              "type": "string"
+            },
+            {
+              "id": "204d194f-4663-417f-94c9-125ab7b2dc7b",
+              "name": "message",
+              "value": "=Terimakasih {{ $json.body.Nama }} Pesan kamu {{ $json.body.Pesan }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        224,
+        0
+      ],
+      "id": "160d837f-6358-4ae6-9d8f-b8e22afc0c30",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        448,
+        0
+      ],
+      "id": "678b544e-6bd2-4dbd-8f10-6507e35eae6b",
+      "name": "Respond to Webhook"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "4ee46026-56d9-4117-9181-df79abde56da",
+  "meta": {
+    "instanceId": "3cfef17cdd56a105d3409509c190862c81b3b1a60630fc2d7326955cd20b4f3f"
+  },
+  "nodeGroups": [],
+  "id": "kYuIFDIeb9PFDikd",
+  "tags": []
+}
