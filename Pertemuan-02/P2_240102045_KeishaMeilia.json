@@ -1,0 +1,151 @@
+{
+  "name": "P2_240102045_KeishaMeilia",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "gdgoc-p2",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.2,
+      "position": [
+        0,
+        0
+      ],
+      "id": "cfafc6f4-c5a4-47f1-9918-1ebfc5c054e9",
+      "name": "Webhook",
+      "webhookId": "3b02b593-f856-4e38-8e46-3d04243087b5"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "ecfb731e-130b-453b-8f57-6725285e8b4f",
+              "name": "status",
+              "value": "success",
+              "type": "string"
+            },
+            {
+              "id": "204d194f-4663-417f-94c9-125ab7b2dc7b",
+              "name": "prompt",
+              "value": "=Coba Komentari {{ $json.body.Nama }} Aku punya Hobi {{ $json.body.Hobi }}. Pastikan 1 paragraf",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        224,
+        0
+      ],
+      "id": "323093eb-7cfb-44d6-9365-5dd30afe0ad5",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "respondWith": "text",
+        "responseBody": "={{ $json.content.parts[0].text }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        864,
+        0
+      ],
+      "id": "9244673d-a935-4b1a-ab3b-467a55236729",
+      "name": "Respond to Webhook"
+    },
+    {
+      "parameters": {
+        "modelId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "models/gemini-3-flash-preview",
+          "cachedResultName": "Gemini 3 Flash Preview",
+          "cachedResultUrl": ""
+        },
+        "messages": {
+          "values": [
+            {
+              "content": "={{ $json.prompt }}"
+            }
+          ]
+        },
+        "builtInTools": {},
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.googleGemini",
+      "typeVersion": 1.2,
+      "position": [
+        448,
+        0
+      ],
+      "id": "98b54ee0-f71e-41fd-beb2-f6d835cd9686",
+      "name": "Message a model",
+      "retryOnFail": true,
+      "waitBetweenTries": 5000,
+      "credentials": {
+        "googlePalmApi": {
+          "id": "veLlZjb8TxGAn1aC",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "Message a model",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Message a model": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "2cf73eef-52e2-4a11-8313-d652b0a522cc",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "3cfef17cdd56a105d3409509c190862c81b3b1a60630fc2d7326955cd20b4f3f"
+  },
+  "nodeGroups": [],
+  "id": "YITFZaRxqOLGXIfh",
+  "tags": []
+}
